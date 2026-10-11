@@ -2,31 +2,24 @@ package library.services;
 
 import library.models.Author;
 import library.models.Book;
-import library.repositories.AuthorRepository;
-import library.repositories.BookRepository;
+import library.repositories.AuthorRepositoryInterface;
+import library.repositories.BookRepositoryInterface ;
 
 import java.util.List;
 
 public class AuthorService implements ServiceInterface<Author> {
 
-    private final AuthorRepository authorRepository;
-    private final BookRepository bookRepository;
+    private final AuthorRepositoryInterface authorRepository;
+    private final BookRepositoryInterface bookRepository;
 
-    public AuthorService(AuthorRepository authorRepository, BookRepository bookRepository) {
+    public AuthorService(AuthorRepositoryInterface authorRepository, BookRepositoryInterface bookRepository) {
         this.authorRepository = authorRepository;
         this.bookRepository = bookRepository;
     }
 
     public Author create(String firstName, String lastName, String country) {
         validateAuthorData(firstName, lastName, country);
-        Author author = new Author(
-                authorRepository.getNextId(),
-                firstName.trim(),
-                lastName.trim(),
-                country.trim()
-        );
-        authorRepository.save(author);
-        return author;
+        return authorRepository.create(firstName.trim(), lastName.trim(), country.trim());
     }
 
     @Override

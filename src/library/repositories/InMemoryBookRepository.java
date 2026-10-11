@@ -5,18 +5,20 @@ import library.models.Book;
 
 import java.util.List;
 
-public class BookRepository {
+public class InMemoryBookRepository implements BookRepositoryInterface{
 
     private final InMemoryDatabase database;
 
-    public BookRepository(InMemoryDatabase database) {
+    public InMemoryBookRepository(InMemoryDatabase database) {
         this.database = database;
     }
 
+    @Override
     public void save(Book book) {
         database.getBooks().add(book);
     }
 
+    @Override
     public Book findById(int id) {
         for (Book book : database.getBooks()) {
             if (book.getId() == id) {
@@ -26,10 +28,12 @@ public class BookRepository {
         return null;
     }
 
+    @Override
     public List<Book> findAll() {
         return database.getBooks();
     }
 
+    @Override
     public boolean update(Book updatedBook) {
         Book book = findById(updatedBook.getId());
         if (book == null) {
@@ -43,6 +47,7 @@ public class BookRepository {
         return true;
     }
 
+    @Override
     public boolean deleteById(int id) {
         Book book = findById(id);
         if (book == null) {
@@ -52,6 +57,7 @@ public class BookRepository {
         return true;
     }
 
+    @Override
     public int getNextId() {
         return database.generateBookId();
     }

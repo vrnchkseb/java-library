@@ -3,20 +3,20 @@ package library.services;
 import library.models.Author;
 import library.models.Book;
 import library.models.Genre;
-import library.repositories.AuthorRepository;
-import library.repositories.BookRepository;
-import library.repositories.GenreRepository;
+import library.repositories.AuthorRepositoryInterface;
+import library.repositories.BookRepositoryInterface;
+import library.repositories.GenreRepositoryInterface;
 
 import java.time.Year;
 import java.util.List;
 
 public class BookService implements ServiceInterface<Book> {
 
-    private final BookRepository bookRepository;
-    private final AuthorRepository authorRepository;
-    private final GenreRepository genreRepository;
+    private final BookRepositoryInterface bookRepository;
+    private final AuthorRepositoryInterface authorRepository;
+    private final GenreRepositoryInterface genreRepository;
 
-    public BookService(BookRepository bookRepository, AuthorRepository authorRepository, GenreRepository genreRepository) {
+    public BookService(BookRepositoryInterface bookRepository, AuthorRepositoryInterface authorRepository, GenreRepositoryInterface genreRepository) {
         this.bookRepository = bookRepository;
         this.authorRepository = authorRepository;
         this.genreRepository = genreRepository;
