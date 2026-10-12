@@ -1,29 +1,43 @@
 package library.jdbc;
 
+import library.models.Author;
+import library.models.Book;
 import library.models.Genre;
+import library.repositories.AuthorRepositoryInterface;
+import library.repositories.BookRepositoryInterface;
 import library.repositories.GenreRepositoryInterface;
 
 public class JdbcAuthorTest {
 
     public static void main(String[] args) {
-        GenreRepositoryInterface repository = new JdbcGenreRepository();
+        AuthorRepositoryInterface authorRepository = new JdbcAuthorRepository();
+        GenreRepositoryInterface genreRepository = new JdbcGenreRepository();
+        BookRepositoryInterface bookRepository = new JdbcBookRepository();
 
-        Genre genre = repository.create("Фантастика", "Книги о вымышленных мирах");
-        System.out.println("Создан жанр с ID: " + genre.getId());
+        Author author = authorRepository.create("Лев", "Толстой", "Россия");
+        Genre genre = genreRepository.create("Роман", "Художественная литература");
 
-        Genre foundGenre = repository.findById(genre.getId());
-        System.out.println("Найден жанр: " + foundGenre.getName());
+        Book book = bookRepository.create("Война и мир", author, 1869, genre, 1225);
+        System.out.println("Создана книга с ID: " + book.getId());
 
-        System.out.println("Все жанры:");
-        for (Genre currentGenre : repository.findAll()) {
-            System.out.println(currentGenre.getId() + ": " + currentGenre.getName());
+        Book foundBook = bookRepository.findById(book.getId());
+        System.out.println("Найдена книга: " + foundBook.getTitle());
+        System.out.println("Автор: " + foundBook.getAuthor().getFirstName() + " " + foundBook.getAuthor().getLastName());
+        System.out.println("Жанр: " + foundBook.getGenre().getName());
+
+        System.out.println("Все книги:");
+        for (Book currentBook : bookRepository.findAll()) {
+            System.out.println(currentBook.getId() + ": " + currentBook.getTitle());
         }
 
-        Genre updatedGenre = new Genre(genre.getId(), "Научная фантастика", "Фантастика о науке и технологиях");
-        boolean updated = repository.update(updatedGenre);
-        System.out.println("Жанр обновлён: " + updated);
+        Book updatedBook = new Book(book.getId(), "Война и мир. Том 1", author, 1869, genre, 500);
+        boolean updated = bookRepository.update(updatedBook);
+        System.out.println("Книга обновлена: " + updated);
 
-        boolean deleted = repository.deleteById(genre.getId());
-        System.out.println("Жанр удалён: " + deleted);
+        boolean deleted = bookRepository.deleteById(book.getId());
+        System.out.println("Книга удалена: " + deleted);
+
+        authorRepository.deleteById(author.getId());
+        genreRepository.deleteById(genre.getId());
     }
 }

@@ -1,7 +1,9 @@
 package library.repositories;
 
 import library.database.InMemoryDatabase;
+import library.models.Author;
 import library.models.Book;
+import library.models.Genre;
 
 import java.util.List;
 
@@ -11,11 +13,6 @@ public class InMemoryBookRepository implements BookRepositoryInterface{
 
     public InMemoryBookRepository(InMemoryDatabase database) {
         this.database = database;
-    }
-
-    @Override
-    public void save(Book book) {
-        database.getBooks().add(book);
     }
 
     @Override
@@ -58,7 +55,9 @@ public class InMemoryBookRepository implements BookRepositoryInterface{
     }
 
     @Override
-    public int getNextId() {
-        return database.generateBookId();
+    public Book create(String title, Author author, int year, Genre genre, int pages) {
+        Book book = new Book(database.generateBookId(), title, author, year, genre, pages);
+        database.getBooks().add(book);
+        return book;
     }
 }
