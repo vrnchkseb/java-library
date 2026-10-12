@@ -2,30 +2,24 @@ package library.services;
 
 import library.models.Book;
 import library.models.Genre;
-import library.repositories.BookRepository;
-import library.repositories.GenreRepository;
+import library.repositories.BookRepositoryInterface;
+import library.repositories.GenreRepositoryInterface;
 
 import java.util.List;
 
 public class GenreService implements ServiceInterface<Genre> {
 
-    private final GenreRepository genreRepository;
-    private final BookRepository bookRepository;
+    private final GenreRepositoryInterface genreRepository;
+    private final BookRepositoryInterface bookRepository;
 
-    public GenreService(GenreRepository genreRepository, BookRepository bookRepository) {
+    public GenreService(GenreRepositoryInterface genreRepository, BookRepositoryInterface bookRepository) {
         this.genreRepository = genreRepository;
         this.bookRepository = bookRepository;
     }
 
     public Genre create(String name, String description) {
         validateGenreData(name, description);
-        Genre genre = new Genre(
-                genreRepository.getNextId(),
-                name.trim(),
-                description.trim()
-        );
-        genreRepository.save(genre);
-        return genre;
+        return genreRepository.create(name.trim(), description.trim());
     }
 
     @Override
@@ -53,13 +47,13 @@ public class GenreService implements ServiceInterface<Genre> {
         if (genreRepository.findById(id) == null) {
             return false;
         }
-//        for (Book book : bookRepository.findAll()) {
-//            if (book.getGenre().getId() == id) {
-//                throw new IllegalStateException(
-//                        "Нельзя удалить жанр, который используется книгами"
-//                );
-//            }
-//        }
+        for (Book book : bookRepository.findAll()) {
+            if (book.getGenre().getId() == id) {
+                throw new IllegalStateException(
+                        "Нельзя удалить жанр, который используется книгами"
+                );
+            }
+        }
         return genreRepository.deleteById(id);
     }
 

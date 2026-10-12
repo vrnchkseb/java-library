@@ -5,18 +5,15 @@ import library.models.Author;
 
 import java.util.List;
 
-public class AuthorRepository {
+public class InMemoryAuthorRepository implements AuthorRepositoryInterface {
 
     private final InMemoryDatabase database;
 
-    public AuthorRepository(InMemoryDatabase database) {
+    public InMemoryAuthorRepository(InMemoryDatabase database) {
         this.database = database;
     }
 
-    public void save(Author author) {
-        database.getAuthors().add(author);
-    }
-
+    @Override
     public Author findById(int id) {
         for (Author author : database.getAuthors()) {
             if (author.getId() == id) {
@@ -27,10 +24,12 @@ public class AuthorRepository {
         return null;
     }
 
+    @Override
     public List<Author> findAll() {
         return database.getAuthors();
     }
 
+    @Override
     public boolean update(Author updatedAuthor) {
         Author author = findById(updatedAuthor.getId());
         if (author == null) {
@@ -42,6 +41,7 @@ public class AuthorRepository {
         return true;
     }
 
+    @Override
     public boolean deleteById(int id) {
         Author author = findById(id);
         if (author == null) {
@@ -51,7 +51,10 @@ public class AuthorRepository {
         return true;
     }
 
-    public int getNextId() {
-        return database.generateAuthorId();
+    @Override
+    public Author create(String firstName, String lastName, String country) {
+        Author author = new Author(database.generateAuthorId(), firstName, lastName, country);
+        database.getAuthors().add(author);
+        return author;
     }
 }
