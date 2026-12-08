@@ -4,12 +4,11 @@ import library.console.ConsoleMain;
 import library.controllers.AuthorController;
 import library.controllers.BookController;
 import library.controllers.GenreController;
+import library.database.InMemoryDatabase;
 import library.jdbc.JdbcAuthorRepository;
 import library.jdbc.JdbcBookRepository;
 import library.jdbc.JdbcGenreRepository;
-import library.repositories.AuthorRepositoryInterface;
-import library.repositories.BookRepositoryInterface;
-import library.repositories.GenreRepositoryInterface;
+import library.repositories.*;
 import library.services.AuthorService;
 import library.services.BookService;
 import library.services.GenreService;
@@ -17,6 +16,12 @@ import library.services.GenreService;
 public class Main {
 
     public static void main(String[] args) {
+
+//        InMemoryDatabase database = new InMemoryDatabase();
+//        AuthorRepositoryInterface authorRepository = new InMemoryAuthorRepository(database);
+//        GenreRepositoryInterface genreRepository = new InMemoryGenreRepository(database);
+//        BookRepositoryInterface bookRepository = new InMemoryBookRepository(database);
+
         AuthorRepositoryInterface authorRepository = new JdbcAuthorRepository();
         GenreRepositoryInterface genreRepository = new JdbcGenreRepository();
         BookRepositoryInterface bookRepository = new JdbcBookRepository();

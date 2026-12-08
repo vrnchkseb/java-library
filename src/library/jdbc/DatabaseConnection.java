@@ -13,6 +13,11 @@ public class DatabaseConnection {
         if (password == null || password.isBlank()) {
             throw new IllegalStateException("Не задана переменная окружения LIBRARY_DB_PASSWORD");
         }
+        try {
+            Class.forName("org.postgresql.Driver");
+        } catch (ClassNotFoundException e) {
+            throw new IllegalStateException("Драйвер PostgreSQL не найден", e);
+        }
         return DriverManager.getConnection(URL, USER, password);
     }
 }
