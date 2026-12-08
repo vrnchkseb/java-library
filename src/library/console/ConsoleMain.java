@@ -119,8 +119,8 @@ public class ConsoleMain {
         String title = readString("Название: ");
         Author author = selectAuthor();
         Genre genre = selectGenre();
-        int year = readPositiveInt("Год издания: ");
-        int pages = readPositiveInt("Количество страниц: ");
+        int year = readBookYear("Год издания: ");
+        int pages = readBookPages("Количество страниц: ");
         try {
             Book book = bookController.create(title, author, genre, year, pages);
             System.out.println("\nКнига успешно добавлена:");
@@ -143,8 +143,8 @@ public class ConsoleMain {
         String title = readString("Новое название: ");
         Author author = selectAuthor();
         Genre genre = selectGenre();
-        int year = readPositiveInt("Новый год издания: ");
-        int pages = readPositiveInt("Новое количество страниц: ");
+        int year = readBookYear("Новый год издания: ");
+        int pages = readBookPages("Новое количество страниц: ");
         try {
             boolean updated = bookController.update(id, title, author, genre, year, pages);
             if (updated) {
@@ -452,6 +452,30 @@ public class ConsoleMain {
                 return Integer.parseInt(input);
             } catch (NumberFormatException e) {
                 System.out.println("Введите целое число.");
+            }
+        }
+    }
+
+    private int readBookYear(String message) {
+        while (true) {
+            int year = readInt(message);
+            try {
+                bookController.validateYear(year);
+                return year;
+            } catch (IllegalArgumentException e) {
+                System.out.println("Ошибка: " + e.getMessage());
+            }
+        }
+    }
+
+    private int readBookPages(String message) {
+        while (true) {
+            int pages = readInt(message);
+            try {
+                bookController.validatePages(pages);
+                return pages;
+            } catch (IllegalArgumentException e) {
+                System.out.println("Ошибка: " + e.getMessage());
             }
         }
     }

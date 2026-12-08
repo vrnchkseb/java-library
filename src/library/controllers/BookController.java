@@ -31,6 +31,14 @@ public class BookController {
         return bookService.update(id, title, author, genre, year, pages);
     }
 
+    public void validateYear(int year) {
+        bookService.validateYear(year);
+    }
+
+    public void validatePages(int pages) {
+        bookService.validatePages(pages);
+    }
+
     public boolean delete(int id) {
         return bookService.delete(id);
     }

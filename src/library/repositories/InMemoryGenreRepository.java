@@ -5,18 +5,15 @@ import library.models.Genre;
 
 import java.util.List;
 
-public class GenreRepository {
+public class InMemoryGenreRepository implements GenreRepositoryInterface {
 
     private final InMemoryDatabase database;
 
-    public GenreRepository(InMemoryDatabase database) {
+    public InMemoryGenreRepository(InMemoryDatabase database) {
         this.database = database;
     }
 
-    public void save(Genre genre) {
-        database.getGenres().add(genre);
-    }
-
+    @Override
     public Genre findById(int id) {
         for (Genre genre : database.getGenres()) {
             if (genre.getId() == id) {
@@ -27,10 +24,12 @@ public class GenreRepository {
         return null;
     }
 
+    @Override
     public List<Genre> findAll() {
         return database.getGenres();
     }
 
+    @Override
     public boolean update(Genre updatedGenre) {
         Genre genre = findById(updatedGenre.getId());
         if (genre == null) {
@@ -41,6 +40,7 @@ public class GenreRepository {
         return true;
     }
 
+    @Override
     public boolean deleteById(int id) {
         Genre genre = findById(id);
         if (genre == null) {
@@ -50,7 +50,10 @@ public class GenreRepository {
         return true;
     }
 
-    public int getNextId() {
-        return database.generateGenreId();
+    @Override
+    public Genre create(String name, String description) {
+        Genre genre = new Genre(database.generateGenreId(), name, description);
+        database.getGenres().add(genre);
+        return genre;
     }
 }
